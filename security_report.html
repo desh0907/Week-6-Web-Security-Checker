@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Web Security Assessment Report</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 30px; color: #222; background: #f8fafc; }
+  .card { background: #fff; padding: 20px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  h1 { color: #0f2240; margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
+  th { background: #0f2240; color: #fff; padding: 10px; text-align: left; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 9px; vertical-align: top; }
+  code { background: #f1f5f9; padding: 2px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Authorized Web Security Assessment Report</h1>
+  <p><strong>Target:</strong> http://testasp.vulnweb.com | <strong>HTTP Status:</strong> 500 | <strong>Generated:</strong> 2026-12-29 09:04:37</p>
+  <p><strong>Analyst:</strong> Deshika N Jain | <strong>Internship:</strong> InternNova Cyber Security (Week 6 Project)</p>
+  <table>
+    <tr><th>#</th><th>Check / Finding</th><th>Severity</th><th>Evidence</th><th>Impact</th><th>Recommendation</th></tr>
+    
+        <tr>
+            <td>1</td>
+            <td><strong>Unencrypted HTTP Transport</strong></td>
+            <td style="color:#c0392b; font-weight:bold;">High</td>
+            <td><code>Final URL uses &#x27;http://&#x27; (http://testasp.vulnweb.com)</code></td>
+            <td>Credentials, cookies, and data travel in plaintext and can be intercepted (MitM).</td>
+            <td>Enable TLS/HTTPS, redirect HTTP to HTTPS (301), and enable HSTS.</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><strong>Missing Header: Content-Security-Policy</strong></td>
+            <td style="color:#d35400; font-weight:bold;">Medium</td>
+            <td><code>&#x27;Content-Security-Policy&#x27; header not present in HTTP 500 response.</code></td>
+            <td>Helps prevent XSS and code injection attacks.</td>
+            <td>Configure the web server to send the &#x27;Content-Security-Policy&#x27; header on all responses.</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td><strong>Missing Header: X-Frame-Options</strong></td>
+            <td style="color:#d35400; font-weight:bold;">Medium</td>
+            <td><code>&#x27;X-Frame-Options&#x27; header not present in HTTP 500 response.</code></td>
+            <td>Protects against clickjacking by restricting iframe embedding.</td>
+            <td>Configure the web server to send the &#x27;X-Frame-Options&#x27; header on all responses.</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td><strong>Missing Header: X-Content-Type-Options</strong></td>
+            <td style="color:#16784b; font-weight:bold;">Low</td>
+            <td><code>&#x27;X-Content-Type-Options&#x27; header not present in HTTP 500 response.</code></td>
+            <td>Prevents MIME-type sniffing attacks (should be &#x27;nosniff&#x27;).</td>
+            <td>Configure the web server to send the &#x27;X-Content-Type-Options&#x27; header on all responses.</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td><strong>Missing Header: Strict-Transport-Security</strong></td>
+            <td style="color:#d35400; font-weight:bold;">Medium</td>
+            <td><code>&#x27;Strict-Transport-Security&#x27; header not present in HTTP 500 response.</code></td>
+            <td>Forces browsers to connect strictly over HTTPS.</td>
+            <td>Configure the web server to send the &#x27;Strict-Transport-Security&#x27; header on all responses.</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td><strong>Missing Header: Referrer-Policy</strong></td>
+            <td style="color:#16784b; font-weight:bold;">Low</td>
+            <td><code>&#x27;Referrer-Policy&#x27; header not present in HTTP 500 response.</code></td>
+            <td>Limits sensitive URL data sent in Referer headers.</td>
+            <td>Configure the web server to send the &#x27;Referrer-Policy&#x27; header on all responses.</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td><strong>Information Disclosure: server</strong></td>
+            <td style="color:#16784b; font-weight:bold;">Low</td>
+            <td><code>server: Microsoft-IIS/8.5</code></td>
+            <td>Reveals server/framework details that assist attacker reconnaissance.</td>
+            <td>Remove or obfuscate the &#x27;server&#x27; header in server configuration.</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td><strong>Information Disclosure: x-powered-by</strong></td>
+            <td style="color:#16784b; font-weight:bold;">Low</td>
+            <td><code>x-powered-by: ASP.NET</code></td>
+            <td>Reveals server/framework details that assist attacker reconnaissance.</td>
+            <td>Remove or obfuscate the &#x27;x-powered-by&#x27; header in server configuration.</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td><strong>Insecure Cookie Attributes</strong></td>
+            <td style="color:#d35400; font-weight:bold;">Medium</td>
+            <td><code>Set-Cookie missing flags: httponly, secure, samesite</code></td>
+            <td>Cookies may be stolen via XSS or transmitted over unencrypted HTTP.</td>
+            <td>Add HttpOnly, Secure, and SameSite=Lax/Strict flags to session cookies.</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td><strong>Potentially Risky HTTP Methods Enabled</strong></td>
+            <td style="color:#d35400; font-weight:bold;">Medium</td>
+            <td><code>OPTIONS returned Allow: OPTIONS, TRACE, GET, HEAD, POST</code></td>
+            <td>Enabled methods like PUT, DELETE, or TRACE can expand attack surface.</td>
+            <td>Disable unnecessary HTTP methods at the web server level.</td>
+        </tr>
+  </table>
+</div>
+</body>
+</html>
