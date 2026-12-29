@@ -13,3 +13,5 @@ A beginner-friendly, non-destructive Python web security checker built for the *
 ## Usage
 ```bash
 python web_checker.py
+## Sample Report Screenshot
+![Authorized Web Security Assessment Report](report_preview.jpg)
